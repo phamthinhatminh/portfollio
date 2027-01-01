@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giới thiệu — Phạm Thị Nhật Minh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav><div class="nav-inner">
+    <a href="index.html" class="logo">Phạm Thị Nhật Minh</a>
+    <ul class="nav-links"><li><a href="#about">Giới thiệu</a></li><li><a href="#du-an">Dự án</a></li><li><a href="#tong-ket">Tổng kết</a></li><li><a href="#contact">Liên hệ</a></li></ul>
+  </div></nav>
+  <audio id="bgMusic" src="files/nhac.mp3" loop></audio>
+  <button id="musicToggle" style="position:fixed;bottom:20px;left:20px;z-index:999;background:#fff;border:2px solid var(--accent-mint);padding:10px 14px;border-radius:50px;cursor:pointer;font:700 .85rem Nunito,sans-serif;color:var(--text-primary)">🎵 Bật nhạc nền</button>
+  <div class="content">
+
+    <section class="hero">
+      <div style="display:flex;flex-wrap:wrap;gap:2rem;align-items:center;width:100%">
+        <div style="flex:1;min-width:300px" class="hero-content">
+          <div class="hero-badge"><span class="dot"></span>Luôn sẵn sàng học hỏi &amp; phát triển bản thân</div>
+          <p class="eyebrow">Xin chào, mình là</p>
+          <h1><span class="ac-text">Phạm Thị Nhật Minh</span></h1>
+          <div class="mssv">MSSV: 26002487</div>
+          <div class="hero-tags"><span class="tag">🧁 Làm bánh</span><span class="tag">🎬 Xem phim</span><span class="tag">📷 Chụp ảnh</span></div>
+          <p class="hero-description tagline">Sinh viên ngành Môi trường, Sức khoẻ và An toàn.</p>
+          <div class="hero-ctas"><a href="#du-an" class="btn btn-primary">Xem dự án →</a><a href="#contact" class="btn btn-secondary">Liên hệ</a></div>
+        </div>
+        <div class="anh-ca-nhan" id="anh"></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-header"><p class="section-label">01 · Định hướng</p><h2 class="section-title">Mục tiêu của mình</h2></div>
+      <div class="grid-2">
+        <div class="card-3d"><h3>Mục tiêu học tập &amp; định hướng phát triển</h3><div data-o="mucTieuHocTap"></div></div>
+        <div class="card-3d"><h3>Mục tiêu của Portfolio</h3><div data-o="mucTieuPortfolio"></div></div>
+      </div>
+    </section>
+
+    <section class="world-section" id="du-an">
+      <div class="section-header"><p class="section-label">02 · Khám phá</p><h2 class="section-title">Minh's Campus</h2></div>
+      <div class="campus">
+        <canvas id="canvas" width="960" height="500" aria-label="Bản đồ 6 ngôi nhà bài tập"></canvas>
+        <div id="popup" class="card-3d popup"></div>
+      </div>
+      <p style="margin-top:1rem;font-weight:600">Đưa chuột (hoặc chạm) vào ngôi nhà để xem bài tập</p>
+    </section>
+
+    <section id="projects">
+      <div class="section-header"><p class="section-label">03 · Sáu bài tập</p><h2 class="section-title">Dự án của mình</h2></div>
+      <div class="card-grid" id="danhSach"></div>
+    </section>
+
+    <section id="tong-ket"><div class="section-header"><p class="section-label">04 · Nhìn lại</p><h2 class="section-title">Tổng kết</h2></div><div class="grid-2"><div class="card-3d"><h3>Trải nghiệm và cảm nhận</h3><div data-o="traiNghiem" data-ghichu="data.js → traiNghiem"></div></div><div class="card-3d"><h3>Kiến thức, kỹ năng quan trọng nhất</h3><div data-o="kienThuc" data-ghichu="data.js → kienThuc"></div></div><div class="card-3d"><h3>Điều tâm đắc nhất</h3><div data-o="tamDac" data-ghichu="data.js → tamDac"></div></div><div class="card-3d"><h3>Thách thức đã gặp</h3><div data-o="thachThuc" data-ghichu="data.js → thachThuc"></div></div></div></section>
+
+    <section id="contact" class="connect-section">
+      <h2>Kết nối với mình</h2><p>Cảm ơn bạn đã ghé thăm portfolio!</p>
+      <div id="lienHe"></div>
+    </section>
+    <footer><p>© 2027 Phạm Thị Nhật Minh</p><a href="#">Đầu trang ↑</a></footer>
+  </div>
+  <script src="data.js"></script>
+  <script src="common.js"></script>
+  <script src="the-bai.js"></script>
+  <script src="app.js"></script>
+  <script src="hieu-ung.js"></script>
+  <script src="hoa-pixel.js"></script>
+  <script>
+    dienO({ ...GIOI_THIEU, ...TONG_KET });
+    document.getElementById("anh").innerHTML = GIOI_THIEU.anhDaiDien
+      ? `<img src="${an(GIOI_THIEU.anhDaiDien)}" alt="Ảnh của Nhật Minh">` : oTrong("", "Ảnh đại diện");
+
+    const link = [[LIEN_HE.email && "✉️ " + LIEN_HE.email, LIEN_HE.email && "mailto:" + LIEN_HE.email, "btn-email"], ["Facebook", LIEN_HE.facebook, ""], ["Zalo", LIEN_HE.zalo, ""]].filter(x => x[1]);
+    document.getElementById("lienHe").innerHTML = link.length
+      ? `<div class="social-links">${link.map(x => `<a class="btn btn-secondary ${x[2]}" href="${an(x[1])}"${x[1].startsWith("mailto:") ? "" : ' target="_blank" rel="noopener"'}>${an(x[0])}</a>`).join("")}</div>`
+      : oTrong("", "data.js → LIEN_HE");
+  </script>
+</body>
+</html>

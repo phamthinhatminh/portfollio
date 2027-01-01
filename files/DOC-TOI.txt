@@ -1,0 +1,1 @@
+Bỏ ảnh, file PDF minh chứng vào thư mục này, rồi ghi đường dẫn trong data.js.

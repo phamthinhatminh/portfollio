@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết dự án — Phạm Thị Nhật Minh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav><div class="nav-inner">
+    <a href="index.html" class="logo">Phạm Thị Nhật Minh</a>
+    <ul class="nav-links"><li><a href="index.html#about">Giới thiệu</a></li><li><a href="index.html#du-an">Dự án</a></li><li><a href="index.html#tong-ket">Tổng kết</a></li><li><a href="index.html#contact">Liên hệ</a></li></ul>
+  </div></nav>
+  <audio id="bgMusic" src="files/nhac.mp3" loop></audio>
+  <button id="musicToggle" style="position:fixed;bottom:20px;left:20px;z-index:999;background:#fff;border:2px solid var(--accent-mint);padding:10px 14px;border-radius:50px;cursor:pointer;font:700 .85rem Nunito,sans-serif;color:var(--text-primary)">🎵 Bật nhạc nền</button>
+  <div class="content">
+
+    <section class="page-top" id="chiTiet"></section>
+    <footer><p>© 2027 Phạm Thị Nhật Minh</p><a href="#">Đầu trang ↑</a></footer>
+  </div>
+  <script src="data.js"></script>
+  <script src="common.js"></script>
+  <script src="the-bai.js"></script>
+  <script>
+    // Đọc số bài trên địa chỉ, ví dụ bai.html?so=3
+    const so = Number(new URLSearchParams(location.search).get("so"));
+    const b = BAI_TAP.find(x => x.so === so) || BAI_TAP[0];
+    document.title = b.ten;
+    const khung = (tieuDe, noiDung) => `<div class="card-3d"><h3>${tieuDe}</h3>${noiDung}</div>`;
+    const filePdf = b.pdf || (b.anh && b.anh.toLowerCase().endsWith(".pdf") ? b.anh : "");
+    const khungPdf = filePdf
+      ? `<div class="pdf-viewer">
+           <iframe class="pdf-preview" src="${an(filePdf)}#toolbar=1&navpanes=0" title="Xem trước PDF"></iframe>
+           <div class="pdf-actions">
+             <a class="btn btn-primary" href="${an(filePdf)}" target="_blank" rel="noopener">Mở PDF ↗</a>
+             <a class="btn btn-secondary" href="${an(filePdf)}" download>Tải xuống PDF</a>
+           </div>
+         </div>`
+      : oTrong("", "data.js → pdf");
+    document.getElementById("chiTiet").innerHTML = `
+      <a href="index.html#projects" class="btn btn-secondary">← Quay lại dự án</a>
+      <p class="section-label" style="margin-top:2rem">Bài tập ${b.so}</p>
+      <h1 class="tieu-de">${an(b.ten)}</h1>
+      <div class="hero-tags"><span class="tag">${an(b.chuong)}</span></div>
+      <p class="mo-ta-bai">${an(b.yeuCau)}</p>
+      <div class="grid-2">
+        ${khung("Mục tiêu", oTrong(b.mucTieu, "data.js → mucTieu"))}
+        ${khung("Tài liệu PDF", khungPdf)}
+      </div>`;
+  </script>
+  <script src="hoa-pixel.js"></script>
+</body>
+</html>

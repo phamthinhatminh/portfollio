@@ -1,0 +1,12 @@
+CÁCH XEM
+1. Giải nén, mở thư mục "portfolio" bằng Antigravity.
+2. Mở index.html bằng trình duyệt (hoặc dùng Live Server).
+
+CÁCH THÊM NỘI DUNG
+- Chỉ cần sửa data.js. Chữ viết trong dấu ngoặc kép "".
+- Muốn xuống dòng trong một ô thì gõ \n
+- Ảnh/PDF: bỏ vào thư mục files, ghi ví dụ "files/bai1.png"
+
+CÁC FILE
+index.html (trang chính, gồm tất cả)
+style.css (màu, bố cục), app.js (bản đồ 6 ngôi nhà), common.js (hàm dùng chung), hieu-ung.js (hiệu ứng), the-bai.js (thẻ project), bai.html (trang chi tiết)
